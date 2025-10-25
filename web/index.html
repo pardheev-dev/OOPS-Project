@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏨 Hotel Reservation System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <h1>Grand Plaza Hotel</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#rooms" class="nav-link" onclick="showSection('rooms')">
+                    <i class="fas fa-bed"></i> Rooms
+                </a>
+                <a href="#bookings" class="nav-link" onclick="showSection('bookings')">
+                    <i class="fas fa-calendar-check"></i> Bookings
+                </a>
+                <a href="#reports" class="nav-link" onclick="showSection('reports')">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2 class="hero-title">Welcome to Grand Plaza Hotel</h2>
+                    <p class="hero-subtitle">Experience luxury and comfort in the heart of the city</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-door-open stat-icon"></i>
+                            <h3 id="totalRooms">0</h3>
+                            <p>Total Rooms</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle stat-icon"></i>
+                            <h3 id="availableRooms">0</h3>
+                            <p>Available Rooms</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-percentage stat-icon"></i>
+                            <h3 id="occupancyRate">0%</h3>
+                            <p>Occupancy Rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-alt stat-icon"></i>
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-book-section">
+                        <h3>Quick Booking</h3>
+                        <form id="quickBookForm" class="quick-book-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-user"></i> Customer</label>
+                                    <select id="quickCustomer" required>
+                                        <option value="">Select Customer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-bed"></i> Room Type</label>
+                                    <select id="quickRoomType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Single">Single ($100/night)</option>
+                                        <option value="Double">Double ($150/night)</option>
+                                        <option value="Suite">Suite ($300/night)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Check-In</label>
+                                    <input type="date" id="quickCheckIn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Check-Out</label>
+                                    <input type="date" id="quickCheckOut" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms Section -->
+        <section id="rooms" class="section">
+            <div class="container">
+                <h2 class="section-title">Available Rooms</h2>
+                
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterRooms('all')">All Rooms</button>
+                    <button class="filter-btn" onclick="filterRooms('Single')">Single</button>
+                    <button class="filter-btn" onclick="filterRooms('Double')">Double</button>
+                    <button class="filter-btn" onclick="filterRooms('Suite')">Suite</button>
+                    <button class="filter-btn" onclick="filterRooms('available')">Available Only</button>
+                </div>
+
+                <div id="roomsGrid" class="rooms-grid">
+                    <!-- Rooms will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="bookings" class="section">
+            <div class="container">
+                <h2 class="section-title">Booking Management</h2>
+                
+                <div class="booking-actions">
+                    <button class="btn btn-primary" onclick="showBookingForm()">
+                        <i class="fas fa-plus"></i> New Booking
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadBookings()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                    <div class="billing-strategy">
+                        <label><i class="fas fa-money-bill-wave"></i> Billing:</label>
+                        <select id="billingStrategy" onchange="changeBillingStrategy()">
+                            <option value="standard">Standard Rate</option>
+                            <option value="seasonal">Seasonal Discount (20% off)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="bookingsTable" class="bookings-table">
+                    <!-- Bookings table will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="container">
+                <h2 class="section-title">Analytics & Reports</h2>
+                
+                <button class="btn btn-primary" onclick="generateReport()">
+                    <i class="fas fa-chart-line"></i> Generate Report
+                </button>
+
+                <div id="reportContent" class="report-content">
+                    <p class="text-muted">Click "Generate Report" to view analytics</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Create New Booking</h3>
+                <button class="close-btn" onclick="closeBookingForm()">&times;</button>
+            </div>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Customer</label>
+                    <select id="customerId" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-bed"></i> Room</label>
+                    <select id="roomId" required>
+                        <option value="">Select Room</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Check-In Date</label>
+                        <input type="date" id="checkInDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Check-Out Date</label>
+                        <input type="date" id="checkOutDate" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeBookingForm()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Grand Plaza Hotel. All rights reserved.</p>
+            <p>Powered by Java OOP & REST API</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
